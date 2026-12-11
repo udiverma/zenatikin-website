@@ -131,7 +131,7 @@ h1.hero-title em{font-style:italic;color:var(--aqua)}
 .why-check{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:rgba(93,202,165,.1);color:var(--aqua);display:flex;align-items:center;justify-content:center;font-size:.75rem;margin-top:.15rem}
 .why-list h4{font-size:.95rem;font-weight:600;color:var(--text-primary);margin-bottom:.2rem}
 .why-list p{font-size:.83rem;color:var(--text-secondary)}
-.why-list a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.why-list a{color:#1F6FC2;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:2px}
 
 /* Info cards in Why section */
 .info-card{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:2.5rem;box-shadow:var(--card-shadow)}
@@ -240,7 +240,7 @@ footer .container{display:flex;justify-content:space-between;align-items:flex-st
     <button class="page-tab" data-page="services">Services</button>
     <button class="page-tab" data-page="workiva">Workiva Partner</button>
     <button class="page-tab" data-page="leadership">Leadership</button>
-    <a class="page-tab" href="https://interact.zenatikin.com/">Interact</a>
+    <a class="page-tab" href="https://interact.zenatikin.com/">ZenAtikin Interact</a>
   </div>
 </nav>
 
@@ -937,6 +937,9 @@ footer .container{display:flex;justify-content:space-between;align-items:flex-st
 
 <script>
 function switchPage(name){
+  // Drop a hash that points at another page, so a reload reopens the page on screen
+  const ht=hashTarget();
+  if(ht&&ht.page!==name)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.page-tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
@@ -950,13 +953,17 @@ function goTo(page,sectionId){
 }
 document.querySelectorAll('.page-tab[data-page]').forEach(tab=>{tab.addEventListener('click',()=>switchPage(tab.dataset.page))});
 // Deep links: #services, #workiva, #leadership open that page; a section id on a hidden page opens it and scrolls there
-function openHash(){
-  let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(e){return}
-  if(!id)return;
-  const pageEl=document.getElementById('page-'+id);
-  if(pageEl&&document.querySelector(`.page-tab[data-page="${CSS.escape(id)}"]`)){if(!pageEl.classList.contains('active'))switchPage(id);return}
+function hashTarget(){
+  let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(e){return null}
+  if(!id)return null;
+  if(document.getElementById('page-'+id)&&document.querySelector(`.page-tab[data-page="${CSS.escape(id)}"]`))return{page:id};
   const el=document.getElementById(id),pg=el&&el.closest('.page');
-  if(pg&&!pg.classList.contains('active'))goTo(pg.id.slice(5),id);
+  return pg?{page:pg.id.slice(5),id}:null;
+}
+function openHash(){
+  const t=hashTarget();
+  if(!t||document.getElementById('page-'+t.page).classList.contains('active'))return;
+  if(t.id)goTo(t.page,t.id);else switchPage(t.page);
 }
 window.addEventListener('hashchange',openHash);
 openHash();

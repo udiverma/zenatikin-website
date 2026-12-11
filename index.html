@@ -6,7 +6,8 @@
 <title>ZenAtikin — Enterprise Consulting</title>
 <meta name="description" content="Workiva implementation partner and consulting firm for audit, GRC, compliance and technology. Makers of ZenAtikin Interact, an MCP server for Workiva.">
 <link rel="canonical" href="https://www.zenatikin.com/">
-<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo-512.png" type="image/png" sizes="512x512">
+<link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZenAtikin">
@@ -222,14 +223,14 @@ footer .container{display:flex;justify-content:space-between;align-items:flex-st
 <nav id="nav">
   <div class="nav-top">
     <div class="container">
-      <a href="/" class="nav-logo" onclick="switchPage('main');return false">
+      <a href="/" class="nav-logo" onclick="if(!plainClick(event))return;switchPage('main');return false">
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect x="38" y="38" width="56" height="56" rx="12" fill="#378ADD"/><rect x="106" y="38" width="56" height="56" rx="12" fill="#378ADD" opacity="0.6"/><rect x="38" y="106" width="56" height="56" rx="12" fill="#378ADD" opacity="0.35"/><rect x="106" y="106" width="56" height="56" rx="12" fill="#5DCAA5"/><path d="M52,54 L148,54 L52,146 L148,146" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span><span class="zen">Zen</span><span class="atk">Atikin</span></span>
         <span class="nav-tagline">Quality Life, Quality Work</span>
       </a>
       <div class="nav-right">
-        <a href="#approach-section" class="link" onclick="goTo('main','approach-section');return false">Our Approach</a>
-        <a href="#clients-section" class="link" onclick="goTo('main','clients-section');return false">Clients</a>
+        <a href="#approach-section" class="link" onclick="if(!plainClick(event))return;goTo('main','approach-section');return false">Our Approach</a>
+        <a href="#clients-section" class="link" onclick="if(!plainClick(event))return;goTo('main','clients-section');return false">Clients</a>
         <a href="https://app.reclaim.ai/m/zen-atikin-booking-page" target="_blank" class="btn btn-primary">Contact Us</a>
         <button class="hamburger" aria-label="Menu">&#9776;</button>
       </div>
@@ -894,7 +895,7 @@ footer .container{display:flex;justify-content:space-between;align-items:flex-st
 <footer>
   <div class="container">
     <div class="footer-brand">
-      <a href="/" class="nav-logo" onclick="switchPage('main');return false" style="margin-bottom:.5rem">
+      <a href="/" class="nav-logo" onclick="if(!plainClick(event))return;switchPage('main');return false" style="margin-bottom:.5rem">
         <svg width="28" height="28" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect x="38" y="38" width="56" height="56" rx="12" fill="#378ADD"/><rect x="106" y="38" width="56" height="56" rx="12" fill="#378ADD" opacity="0.6"/><rect x="38" y="106" width="56" height="56" rx="12" fill="#378ADD" opacity="0.35"/><rect x="106" y="106" width="56" height="56" rx="12" fill="#5DCAA5"/><path d="M52,54 L148,54 L52,146 L148,146" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span><span class="zen">Zen</span><span class="atk">Atikin</span></span>
       </a>
@@ -904,17 +905,17 @@ footer .container{display:flex;justify-content:space-between;align-items:flex-st
     <div class="footer-links">
       <div class="footer-col">
         <h5>Services</h5>
-        <a href="#svc-advisory" onclick="goTo('services','svc-advisory');return false">Advisory & Audit</a>
-        <a href="#svc-tech" onclick="goTo('services','svc-tech');return false">Technology & Cyber</a>
-        <a href="#svc-engineering" onclick="goTo('services','svc-engineering');return false">Engineering & AI</a>
-        <a href="#svc-platform" onclick="goTo('services','svc-platform');return false">Platforms & Managed Services</a>
-        <a href="#workiva" onclick="switchPage('workiva');return false">Workiva Partner</a>
+        <a href="#svc-advisory" onclick="if(!plainClick(event))return;goTo('services','svc-advisory');return false">Advisory & Audit</a>
+        <a href="#svc-tech" onclick="if(!plainClick(event))return;goTo('services','svc-tech');return false">Technology & Cyber</a>
+        <a href="#svc-engineering" onclick="if(!plainClick(event))return;goTo('services','svc-engineering');return false">Engineering & AI</a>
+        <a href="#svc-platform" onclick="if(!plainClick(event))return;goTo('services','svc-platform');return false">Platforms & Managed Services</a>
+        <a href="#workiva" onclick="if(!plainClick(event))return;switchPage('workiva');return false">Workiva Partner</a>
       </div>
       <div class="footer-col">
         <h5>Company</h5>
-        <a href="#approach-section" onclick="goTo('main','approach-section');return false">Our Approach</a>
-        <a href="#clients-section" onclick="goTo('main','clients-section');return false">Clients</a>
-        <a href="#leadership" onclick="switchPage('leadership');return false">Leadership</a>
+        <a href="#approach-section" onclick="if(!plainClick(event))return;goTo('main','approach-section');return false">Our Approach</a>
+        <a href="#clients-section" onclick="if(!plainClick(event))return;goTo('main','clients-section');return false">Clients</a>
+        <a href="#leadership" onclick="if(!plainClick(event))return;switchPage('leadership');return false">Leadership</a>
         <h5 style="margin-top:1.2rem">Products</h5>
         <a href="https://interact.zenatikin.com/">ZenAtikin Interact</a>
       </div>
@@ -936,10 +937,12 @@ footer .container{display:flex;justify-content:space-between;align-items:flex-st
 </footer>
 
 <script>
+// Keep the URL on the page/section on screen, so reload, share and Back-from-another-site reopen it
+function setHash(h){try{history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''))}catch(e){}}
+// Let cmd/ctrl/shift/alt-click on an onclick link fall through to the browser (open in new tab/window)
+function plainClick(e){return !(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button))}
 function switchPage(name){
-  // Drop a hash that points at another page, so a reload reopens the page on screen
-  const ht=hashTarget();
-  if(ht&&ht.page!==name)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  setHash(name==='main'?'':name);
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.page-tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
@@ -949,6 +952,7 @@ function switchPage(name){
 }
 function goTo(page,sectionId){
   switchPage(page);
+  setHash(sectionId);
   setTimeout(()=>{const el=document.getElementById(sectionId);if(el)el.scrollIntoView({behavior:'smooth'})},200);
 }
 document.querySelectorAll('.page-tab[data-page]').forEach(tab=>{tab.addEventListener('click',()=>switchPage(tab.dataset.page))});
@@ -956,7 +960,7 @@ document.querySelectorAll('.page-tab[data-page]').forEach(tab=>{tab.addEventList
 function hashTarget(){
   let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(e){return null}
   if(!id)return null;
-  if(document.getElementById('page-'+id)&&document.querySelector(`.page-tab[data-page="${CSS.escape(id)}"]`))return{page:id};
+  if(document.getElementById('page-'+id))return{page:id};
   const el=document.getElementById(id),pg=el&&el.closest('.page');
   return pg?{page:pg.id.slice(5),id}:null;
 }

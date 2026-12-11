@@ -4,6 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZenAtikin — Enterprise Consulting</title>
+<meta name="description" content="Workiva implementation partner and consulting firm for audit, GRC, compliance and technology. Makers of ZenAtikin Interact, an MCP server for Workiva.">
+<link rel="canonical" href="https://www.zenatikin.com/">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZenAtikin">
+<meta property="og:url" content="https://www.zenatikin.com/">
+<meta property="og:title" content="ZenAtikin — Enterprise Consulting">
+<meta property="og:description" content="Workiva implementation partner and consulting firm for audit, GRC, compliance and technology. Makers of ZenAtikin Interact, an MCP server for Workiva.">
+<meta property="og:image" content="https://www.zenatikin.com/logo-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://www.zenatikin.com/#organization","name":"ZenAtikin","url":"https://www.zenatikin.com/",
+  "logo":{"@type":"ImageObject","url":"https://www.zenatikin.com/logo-512.png","width":512,"height":512},
+  "description":"ZenAtikin is a Workiva implementation partner and enterprise consulting firm for audit, GRC, compliance and technology.",
+  "address":{"@type":"PostalAddress","streetAddress":"7115 Leesburg Pike, Suite 213","addressLocality":"Falls Church","addressRegion":"VA","postalCode":"22043","addressCountry":"US"},
+  "sameAs":["https://www.linkedin.com/company/zenatikin"],
+  "brand":{"@type":"Brand","name":"ZenAtikin Interact","url":"https://interact.zenatikin.com/","description":"ZenAtikin Interact, an MCP server for Workiva, connects Claude, ChatGPT and Microsoft Copilot Studio to Workiva."}},
+ {"@type":"WebSite","@id":"https://www.zenatikin.com/#website","url":"https://www.zenatikin.com/","name":"ZenAtikin","inLanguage":"en","publisher":{"@id":"https://www.zenatikin.com/#organization"}}
+]}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -49,6 +71,7 @@ nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.15);-webkit-backdrop-filter:blur(
 .page-tab{padding:.7rem 1.4rem;font-size:.82rem;font-weight:600;letter-spacing:.3px;color:#8B91A0;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;white-space:nowrap}
 .page-tab:hover{color:#ccc}
 .page-tab.active{color:var(--aqua);border-bottom-color:var(--aqua)}
+a.page-tab{text-decoration:none;line-height:normal}
 .page{display:none}.page.active{display:block}
 
 /* Scroll offset for fixed nav */
@@ -108,6 +131,7 @@ h1.hero-title em{font-style:italic;color:var(--aqua)}
 .why-check{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:rgba(93,202,165,.1);color:var(--aqua);display:flex;align-items:center;justify-content:center;font-size:.75rem;margin-top:.15rem}
 .why-list h4{font-size:.95rem;font-weight:600;color:var(--text-primary);margin-bottom:.2rem}
 .why-list p{font-size:.83rem;color:var(--text-secondary)}
+.why-list a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 
 /* Info cards in Why section */
 .info-card{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:2.5rem;box-shadow:var(--card-shadow)}
@@ -198,7 +222,7 @@ footer .container{display:flex;justify-content:space-between;align-items:flex-st
 <nav id="nav">
   <div class="nav-top">
     <div class="container">
-      <a href="#" class="nav-logo" onclick="switchPage('main');return false">
+      <a href="/" class="nav-logo" onclick="switchPage('main');return false">
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect x="38" y="38" width="56" height="56" rx="12" fill="#378ADD"/><rect x="106" y="38" width="56" height="56" rx="12" fill="#378ADD" opacity="0.6"/><rect x="38" y="106" width="56" height="56" rx="12" fill="#378ADD" opacity="0.35"/><rect x="106" y="106" width="56" height="56" rx="12" fill="#5DCAA5"/><path d="M52,54 L148,54 L52,146 L148,146" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span><span class="zen">Zen</span><span class="atk">Atikin</span></span>
         <span class="nav-tagline">Quality Life, Quality Work</span>
@@ -216,6 +240,7 @@ footer .container{display:flex;justify-content:space-between;align-items:flex-st
     <button class="page-tab" data-page="services">Services</button>
     <button class="page-tab" data-page="workiva">Workiva Partner</button>
     <button class="page-tab" data-page="leadership">Leadership</button>
+    <a class="page-tab" href="https://interact.zenatikin.com/">Interact</a>
   </div>
 </nav>
 
@@ -359,7 +384,7 @@ footer .container{display:flex;justify-content:space-between;align-items:flex-st
           <li><div class="why-check">✓</div><div><h4>Top-Firm Alumni, Boutique Delivery</h4><p>Our leadership comes from KPMG, Grant Thornton, and Protiviti — bringing enterprise rigor with the agility and attention of a focused team.</p></div></li>
           <li><div class="why-check">✓</div><div><h4>Public & Private Sector Expertise</h4><p>SLED, federal, commercial, and nonprofit clients trust us to navigate compliance requirements, procurement, and complex stakeholder environments.</p></div></li>
           <li><div class="why-check">✓</div><div><h4>GSA Schedule Holder</h4><p>Government clients benefit from streamlined procurement through our GSA Schedule — reducing time-to-engage and simplifying the contracting process.</p></div></li>
-          <li><div class="why-check">✓</div><div><h4>Technology-Forward</h4><p>From Workiva and Databricks to AI-powered solutions, we pair deep domain expertise with modern technology capabilities.</p></div></li>
+          <li><div class="why-check">✓</div><div><h4>Technology-Forward</h4><p>From Workiva and Databricks to AI-powered solutions, we pair deep domain expertise with modern technology capabilities. We also build <a href="https://interact.zenatikin.com/">ZenAtikin Interact</a>, an MCP server for Workiva that connects Claude, ChatGPT and Microsoft Copilot Studio to your Workiva workspaces.</p></div></li>
         </ul>
       </div>
       <div class="reveal" style="display:flex;flex-direction:column;gap:1.5rem">
@@ -869,7 +894,7 @@ footer .container{display:flex;justify-content:space-between;align-items:flex-st
 <footer>
   <div class="container">
     <div class="footer-brand">
-      <a href="#" class="nav-logo" onclick="switchPage('main');return false" style="margin-bottom:.5rem">
+      <a href="/" class="nav-logo" onclick="switchPage('main');return false" style="margin-bottom:.5rem">
         <svg width="28" height="28" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect x="38" y="38" width="56" height="56" rx="12" fill="#378ADD"/><rect x="106" y="38" width="56" height="56" rx="12" fill="#378ADD" opacity="0.6"/><rect x="38" y="106" width="56" height="56" rx="12" fill="#378ADD" opacity="0.35"/><rect x="106" y="106" width="56" height="56" rx="12" fill="#5DCAA5"/><path d="M52,54 L148,54 L52,146 L148,146" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span><span class="zen">Zen</span><span class="atk">Atikin</span></span>
       </a>
@@ -879,17 +904,19 @@ footer .container{display:flex;justify-content:space-between;align-items:flex-st
     <div class="footer-links">
       <div class="footer-col">
         <h5>Services</h5>
-        <a href="#" onclick="goTo('services','svc-advisory');return false">Advisory & Audit</a>
-        <a href="#" onclick="goTo('services','svc-tech');return false">Technology & Cyber</a>
-        <a href="#" onclick="goTo('services','svc-engineering');return false">Engineering & AI</a>
-        <a href="#" onclick="goTo('services','svc-platform');return false">Platforms & Managed Services</a>
-        <a href="#" onclick="switchPage('workiva');return false">Workiva Partner</a>
+        <a href="#svc-advisory" onclick="goTo('services','svc-advisory');return false">Advisory & Audit</a>
+        <a href="#svc-tech" onclick="goTo('services','svc-tech');return false">Technology & Cyber</a>
+        <a href="#svc-engineering" onclick="goTo('services','svc-engineering');return false">Engineering & AI</a>
+        <a href="#svc-platform" onclick="goTo('services','svc-platform');return false">Platforms & Managed Services</a>
+        <a href="#workiva" onclick="switchPage('workiva');return false">Workiva Partner</a>
       </div>
       <div class="footer-col">
         <h5>Company</h5>
-        <a href="#" onclick="goTo('main','approach-section');return false">Our Approach</a>
-        <a href="#" onclick="goTo('main','clients-section');return false">Clients</a>
-        <a href="#" onclick="switchPage('leadership');return false">Leadership</a>
+        <a href="#approach-section" onclick="goTo('main','approach-section');return false">Our Approach</a>
+        <a href="#clients-section" onclick="goTo('main','clients-section');return false">Clients</a>
+        <a href="#leadership" onclick="switchPage('leadership');return false">Leadership</a>
+        <h5 style="margin-top:1.2rem">Products</h5>
+        <a href="https://interact.zenatikin.com/">ZenAtikin Interact</a>
       </div>
       <div class="footer-col">
         <h5>Connect</h5>
@@ -921,7 +948,18 @@ function goTo(page,sectionId){
   switchPage(page);
   setTimeout(()=>{const el=document.getElementById(sectionId);if(el)el.scrollIntoView({behavior:'smooth'})},200);
 }
-document.querySelectorAll('.page-tab').forEach(tab=>{tab.addEventListener('click',()=>switchPage(tab.dataset.page))});
+document.querySelectorAll('.page-tab[data-page]').forEach(tab=>{tab.addEventListener('click',()=>switchPage(tab.dataset.page))});
+// Deep links: #services, #workiva, #leadership open that page; a section id on a hidden page opens it and scrolls there
+function openHash(){
+  let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(e){return}
+  if(!id)return;
+  const pageEl=document.getElementById('page-'+id);
+  if(pageEl&&document.querySelector(`.page-tab[data-page="${CSS.escape(id)}"]`)){if(!pageEl.classList.contains('active'))switchPage(id);return}
+  const el=document.getElementById(id),pg=el&&el.closest('.page');
+  if(pg&&!pg.classList.contains('active'))goTo(pg.id.slice(5),id);
+}
+window.addEventListener('hashchange',openHash);
+openHash();
 // Service sub-nav click + scroll spy
 document.querySelectorAll('.svc-nav-link').forEach(link=>{
   link.addEventListener('click',(e)=>{
